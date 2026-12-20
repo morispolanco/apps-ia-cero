@@ -5,7 +5,7 @@ export const catalog = {
     "brand": "ExplicaFácil IA",
     "name": "Tutor web que convierte PDFs y apuntes en guías de estudio y quizzes",
     "filename": "01-explicafacil-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "2": {
     "num": 2,
@@ -13,7 +13,7 @@ export const catalog = {
     "brand": "OralEnglish Coach",
     "name": "Simulador web de entrevistas en inglés con voz del navegador y feedback IA",
     "filename": "02-oralenglish-coach-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "3": {
     "num": 3,
@@ -21,7 +21,7 @@ export const catalog = {
     "brand": "ResumenTesis Pro",
     "name": "Analizador de artículos académicos que genera mapas conceptuales y citas APA",
     "filename": "03-resumentesis-pro-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "4": {
     "num": 4,
@@ -29,7 +29,7 @@ export const catalog = {
     "brand": "ProfePlan CNB",
     "name": "Generador gratuito de planificaciones didácticas y rúbricas escolares",
     "filename": "04-profeplan-cnb-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "5": {
     "num": 5,
@@ -37,7 +37,7 @@ export const catalog = {
     "brand": "LectorRápido IA",
     "name": "App web que transforma libros y ensayos en resúmenes auditivos y tarjetas Anki",
     "filename": "05-lectorrapido-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "6": {
     "num": 6,
@@ -45,7 +45,7 @@ export const catalog = {
     "brand": "CotizaRápido IA",
     "name": "Generador instantáneo de cotizaciones en PDF desde nota de voz o texto",
     "filename": "06-cotizarapido-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "7": {
     "num": 7,
@@ -53,7 +53,7 @@ export const catalog = {
     "brand": "WhatsAppCatalog IA",
     "name": "Creador de catálogos web con textos persuasivos y carrito directo a WhatsApp",
     "filename": "07-whatsappcatalog-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "8": {
     "num": 8,
@@ -61,7 +61,7 @@ export const catalog = {
     "brand": "GuionTikTok Viral",
     "name": "Generador de guiones cronometrados de 30–60 s con ganchos y hashtags",
     "filename": "08-guiontiktok-viral-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "9": {
     "num": 9,
@@ -69,7 +69,7 @@ export const catalog = {
     "brand": "ReseñaMaster IA",
     "name": "Asistente que responde reseñas de Google Maps y redacta posts locales",
     "filename": "09-resenamaster-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "10": {
     "num": 10,
@@ -77,7 +77,7 @@ export const catalog = {
     "brand": "LandingExprés IA",
     "name": "Generador de páginas web comerciales listas en HTML en 3 minutos",
     "filename": "10-landingexpres-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "11": {
     "num": 11,
@@ -85,7 +85,7 @@ export const catalog = {
     "brand": "RevisaContrato IA",
     "name": "Detector de cláusulas abusivas y riesgos en contratos de alquiler o servicios",
     "filename": "11-revisacontrato-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "12": {
     "num": 12,
@@ -93,7 +93,7 @@ export const catalog = {
     "brand": "ActaReunión Flash",
     "name": "Transcriptor y generador automático de minutas y acuerdos en el navegador",
     "filename": "12-actareunion-flash-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "13": {
     "num": 13,
@@ -101,7 +101,7 @@ export const catalog = {
     "brand": "CorreoEjecutivo IA",
     "name": "Reescritor de correos difíciles en tono diplomático, firme o comercial",
     "filename": "13-correoejecutivo-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "14": {
     "num": 14,
@@ -109,7 +109,7 @@ export const catalog = {
     "brand": "ExcelFórmula Mágica",
     "name": "Traductor de español cotidiano a fórmulas complejas de Excel y Google Sheets",
     "filename": "14-excelformula-magica-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "15": {
     "num": 15,
@@ -117,7 +117,7 @@ export const catalog = {
     "brand": "OrdenGastos Foto",
     "name": "Lector web de fotos de facturas y recibos que exporta tabla mensual a Excel/CSV",
     "filename": "15-ordengastos-foto-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "16": {
     "num": 16,
@@ -125,7 +125,7 @@ export const catalog = {
     "brand": "CVFiltro ATS",
     "name": "Auditor y reescritor de currículums contra vacantes reales para filtros ATS",
     "filename": "16-cvfiltro-ats-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "17": {
     "num": 17,
@@ -133,7 +133,7 @@ export const catalog = {
     "brand": "EntrevistaSim IA",
     "name": "Entrenador interactivo de entrevistas laborales por industria con puntaje",
     "filename": "17-entrevistasim-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "18": {
     "num": 18,
@@ -141,7 +141,7 @@ export const catalog = {
     "brand": "BioLinkedIn Pro",
     "name": "Optimizador de perfiles de LinkedIn, titulares y publicaciones de autoridad",
     "filename": "18-biolinkedin-pro-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "19": {
     "num": 19,
@@ -149,7 +149,7 @@ export const catalog = {
     "brand": "PortafolioInstant IA",
     "name": "Creador de portafolios web minimalistas para freelancers a partir de su CV",
     "filename": "19-portafolioinstant-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "20": {
     "num": 20,
@@ -157,7 +157,7 @@ export const catalog = {
     "brand": "NegociaSalario IA",
     "name": "Simulador de negociación salarial con guiones y contraargumentos",
     "filename": "20-negociasalario-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "21": {
     "num": 21,
@@ -165,7 +165,7 @@ export const catalog = {
     "brand": "CorrectorRAE IA",
     "name": "Corrector ortotipográfico y de estilo en español con explicaciones didácticas",
     "filename": "21-correctorrae-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "22": {
     "num": 22,
@@ -173,7 +173,7 @@ export const catalog = {
     "brand": "CuentoInfantil Studio",
     "name": "Generador de cuentos ilustrados personalizados con el nombre de cada niño",
     "filename": "22-cuentoinfantil-studio-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "23": {
     "num": 23,
@@ -181,7 +181,7 @@ export const catalog = {
     "brand": "PodcastGuion IA",
     "name": "Estructurador de episodios de podcast, escaletas, preguntas y notas",
     "filename": "23-podcastguion-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "24": {
     "num": 24,
@@ -189,7 +189,7 @@ export const catalog = {
     "brand": "NewsletterCurador IA",
     "name": "Compilador de enlaces y notas en boletines HTML listos para enviar",
     "filename": "24-newslettercurador-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "25": {
     "num": 25,
@@ -197,7 +197,7 @@ export const catalog = {
     "brand": "TraduceTono IA",
     "name": "Traductor contextual que preserva modismos, humor y registro profesional",
     "filename": "25-traducetono-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "26": {
     "num": 26,
@@ -205,7 +205,7 @@ export const catalog = {
     "brand": "MenúRefri IA",
     "name": "Planificador semanal de comidas y lista de súper con lo que ya tienes en casa",
     "filename": "26-menurefri-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "27": {
     "num": 27,
@@ -213,7 +213,7 @@ export const catalog = {
     "brand": "PresupuestoCero IA",
     "name": "Coach de finanzas personales que detecta gastos hormiga desde tu CSV",
     "filename": "27-presupuestocero-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "28": {
     "num": 28,
@@ -221,7 +221,7 @@ export const catalog = {
     "brand": "ItinerarioExpress IA",
     "name": "Diseñador de rutas de viaje día por día según presupuesto y ritmo",
     "filename": "28-itinerarioexpress-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "29": {
     "num": 29,
@@ -229,7 +229,7 @@ export const catalog = {
     "brand": "RutinaCasa IA",
     "name": "Generador de rutinas de ejercicio sin equipo con temporizador interactivo",
     "filename": "29-rutinacasa-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   },
   "30": {
     "num": 30,
@@ -237,6 +237,6 @@ export const catalog = {
     "brand": "RegaloPerfecto IA",
     "name": "Recomendador inteligente de regalos creativos según personalidad y presupuesto",
     "filename": "30-regaloperfecto-ia-plan.html",
-    "priceGtq": 250
+    "priceGtq": 39
   }
 };

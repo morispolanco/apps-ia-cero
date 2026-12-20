@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Plataforma de 30 aplicaciones web de inteligencia artificial que puedes hacer sin gastar un solo centavo (Q0.00), con venta exclusiva de planos a Q250 vía Stripe Checkout",
+  "description": "Plataforma de 30 aplicaciones web de inteligencia artificial que puedes hacer sin gastar un solo centavo (Q0.00), con venta exclusiva de planos a Q39 vía Stripe Checkout",
   "scripts": {
     "dev": "vercel dev"
   },

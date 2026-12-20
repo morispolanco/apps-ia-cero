@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     const stripe = new Stripe(secretKey);
     const origin = normalizeOrigin(process.env.SITE_URL, req);
     const currency = (process.env.STRIPE_CURRENCY || 'gtq').trim().toLowerCase();
-    const unitAmount = Number(process.env.STRIPE_PRICE_CENTS || 25000);
+    const unitAmount = Number(process.env.STRIPE_PRICE_CENTS || 3900);
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
