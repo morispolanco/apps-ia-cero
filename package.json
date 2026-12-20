@@ -1,0 +1,14 @@
+{
+  "name": "apps-ia-cero-centavos-stripe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma de 30 aplicaciones web de inteligencia artificial que puedes hacer sin gastar un solo centavo (Q0.00), con venta exclusiva de planos a Q250 vía Stripe Checkout",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.3",
+    "stripe": "^17.5.0"
+  }
+}

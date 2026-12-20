@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplicaciones Web de Inteligencia Artificial que Puedes Hacer Sin Gastar un Solo Centavo</title>
+<style>
+:root{--bg:#F5F6FA;--ink:#0F172A;--mut:#475569;--acc:#4F46E5;--acc-d:#3730A3;--ok:#059669;--card:#FFFFFF;--bdr:#E2E8F0;--sold:#991B1B;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;}
+header{background:linear-gradient(135deg,#0B1120 0%,#1E1B4B 55%,#312E81 100%);color:#fff;padding:54px 20px 44px;}
+.wrap{max-width:1240px;margin:0 auto;}
+.kicker{display:inline-block;background:rgba(16,185,129,.2);border:1px solid rgba(52,211,153,.45);color:#A7F3D0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:99px;margin-bottom:16px;}
+header h1{font-size:clamp(28px,4.2vw,46px);line-height:1.12;margin-bottom:14px;letter-spacing:-.02em;max-width:980px;}
+header p.lead{color:#C7D2FE;max-width:820px;font-size:17px;margin-bottom:26px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:16px 18px;}
+.stat span{display:block;font-size:12px;color:#A5B4FC;text-transform:uppercase;letter-spacing:.05em;}
+.stat strong{font-size:24px;display:block;margin-top:4px;}
+.controls{background:#fff;border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:20;padding:14px 20px;box-shadow:0 6px 20px rgba(15,23,42,.05);}
+.ctrl-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1.1fr auto;gap:10px;align-items:center;}
+@media(max-width:900px){.ctrl-grid{grid-template-columns:1fr 1fr;}}
+input,select{width:100%;padding:11px 14px;border:1px solid var(--bdr);border-radius:10px;font-size:14px;background:#F8FAFC;color:var(--ink);}
+.count-pill{font-size:13px;font-weight:700;color:var(--acc);background:#EEF2FF;padding:10px 14px;border-radius:10px;white-space:nowrap;text-align:center;}
+main{max-width:1240px;margin:28px auto 60px;padding:0 20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px;}
+@media(max-width:420px){.grid{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.1);}
+.card.is-sold{opacity:.78;}
+.card-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E2E8F0;}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;}
+.pill-cat{position:absolute;top:12px;left:12px;background:rgba(15,23,42,.86);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;backdrop-filter:blur(4px);}
+.pill-zero{position:absolute;bottom:12px;right:12px;background:#059669;color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.22);}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.ficha-id{font-size:12px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;}
+.status-badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;}
+.status-badge.sold{background:#FEF2F2;color:var(--sold);border-color:#FECACA;}
+h3{font-size:19px;line-height:1.25;}
+.obs,.hyp,.stack-line{font-size:13.5px;color:var(--mut);}
+.obs strong,.hyp strong,.stack-line strong{color:var(--ink);}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin-top:auto;}
+.metrics span{display:block;font-size:11px;color:var(--mut);}
+.metrics strong{display:block;font-size:15px;color:var(--ink);}
+.metrics strong.zero-txt{color:var(--ok);}
+.metrics small{display:block;font-size:11px;color:var(--acc);}
+.card-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:6px;}
+.buy-plan-btn{background:var(--acc);color:#fff;border:none;padding:11px 12px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;transition:background .15s;}
+.buy-plan-btn:hover:not(:disabled){background:var(--acc-d);}
+.buy-plan-btn:disabled{background:#9CA3AF;cursor:not-allowed;}
+.buy-plan-btn.sold-btn{background:#FEE2E2;color:var(--sold);border:1px solid #FECACA;}
+.web-link{display:flex;align-items:center;justify-content:center;background:#F1F5F9;color:var(--ink);text-decoration:none;border-radius:10px;font-weight:600;font-size:13px;padding:11px 10px;border:1px solid var(--bdr);}
+.web-link:hover{background:#E2E8F0;}
+.empty{text-align:center;padding:60px 20px;color:var(--mut);font-size:16px;}
+.hidden{display:none !important;}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:99;max-width:92vw;text-align:center;}
+footer{background:#0B1120;color:#A5B4FC;text-align:center;padding:28px 20px;font-size:13px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="kicker">Inversión inicial Q0.00 · 100% Capas Gratuitas · Exclusivos 1 de 1</span>
+    <h1>Aplicaciones web de inteligencia artificial que puedes hacer sin gastar un solo centavo</h1>
+    <p class="lead">30 aplicaciones web de IA diseñadas para construirse, publicarse y monetizarse con <strong>Q0.00 de capital inicial</strong> usando Vercel, Cloudflare Pages, Gemini, OpenRouter <code>:free</code>, Groq y APIs nativas del navegador. Cada blueprint técnico y comercial se vende una sola vez por <strong>Q250</strong> vía Stripe Checkout y se marca como <strong>VENDIDO</strong> al descargarse.</p>
+    <div class="stats">
+      <div class="stat"><span>Proyectos web de IA</span><strong>30 fichas</strong></div>
+      <div class="stat"><span>Capital para construir</span><strong>Q0.00 / US$0</strong></div>
+      <div class="stat"><span>Tiempo de lanzamiento</span><strong>7 días</strong></div>
+      <div class="stat"><span>Blueprint exclusivo (1 de 1)</span><strong>Q250.00</strong></div>
+    </div>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="ctrl-grid">
+    <input id="searchInput" type="search" placeholder="Buscar por nombre, tecnología gratis, nicho o problema...">
+    <select id="clusterFilter">
+      <option value="all">Todas las categorías (6)</option>
+      <option value="educacion">Educación e Idiomas</option>
+<option value="negocios">Negocios y Marketing</option>
+<option value="productividad">Productividad y Documentos</option>
+<option value="carrera">Carrera y Empleo</option>
+<option value="creatividad">Creatividad y Contenido</option>
+<option value="vida">Vida Cotidiana y Finanzas</option>
+    </select>
+    <select id="stypeFilter">
+      <option value="all">Todos los stacks Q0.00</option>
+      <option value="api_free">API IA Gratis (:free / Gemini / Groq)</option>
+<option value="browser">100% Navegador (Web Speech / JS / Local)</option>
+<option value="fullstack_free">Vercel + BD Gratis (Supabase / Upstash)</option>
+    </select>
+    <div class="count-pill" id="countPill">30 disponibles</div>
+  </div>
+</section>
+
+<main>
+  <div class="grid" id="cardsGrid">
+    
+    <article class="card" id="ficha-01" data-num="1" data-cluster="educacion" data-stype="api_free" data-search="explicafácil ia tutor web que convierte pdfs y apuntes en guías de estudio y quizzes los estudiantes acumulan pdfs de 40 páginas antes de parciales y pierden horas subrayando sin retener conceptos clave. una app web de un solo archivo con pdf.js en el navegador + modelos gratuitos de gemini ai studio / openrouter (:free) extrae el texto y genera resúmenes, glosarios y exámenes tipo test al instante. estudiantes de diversificado y universidad en latinoamérica educación e idiomas api ia gratis (:free / gemini / groq) vercel hobby o cloudflare pages · gemini api capa gratuita / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/01.jpg" alt="ExplicaFácil IA" loading="lazy">
+        <span class="pill-cat">Educación e Idiomas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 01 · ExplicaFácil IA</span>
+          <span class="status-badge" data-status-badge="1">Disponible · Q250</span>
+        </div>
+        <h3>Tutor web que convierte PDFs y apuntes en guías de estudio y quizzes</h3>
+        <p class="obs"><strong>Problema:</strong> Los estudiantes acumulan PDFs de 40 páginas antes de parciales y pierden horas subrayando sin retener conceptos clave.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Una app web de un solo archivo con PDF.js en el navegador + modelos gratuitos de Gemini AI Studio / OpenRouter (:free) extrae el texto y genera resúmenes, glosarios y exámenes tipo test al instante.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel Hobby o Cloudflare Pages · Gemini API capa gratuita / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q72,000</strong><small>US$9,351</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q64,800</strong><small>Margen 90%</small></div>
+          <div><span>Monetización</span><strong>Q45/mes Pro</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="1" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/01-explicafacil-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-02" data-num="2" data-cluster="educacion" data-stype="browser" data-search="oralenglish coach simulador web de entrevistas en inglés con voz del navegador y feedback ia quienes aprenden inglés saben gramática básica pero se bloquean al hablar en entrevistas reales por falta de práctica oral diaria sin costo. combinar web speech api (reconocimiento y síntesis de voz nativos del navegador, q0) con evaluación instantánea vía groq/openrouter :free para corregir fluidez, pronunciación y vocabulario. candidatos a call centers bilingües y trabajos remotos educación e idiomas 100% navegador (web speech / js / local) github pages / vercel · web speech api">
+      <div class="card-media">
+        <img src="assets/img/02.jpg" alt="OralEnglish Coach" loading="lazy">
+        <span class="pill-cat">Educación e Idiomas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 02 · OralEnglish Coach</span>
+          <span class="status-badge" data-status-badge="2">Disponible · Q250</span>
+        </div>
+        <h3>Simulador web de entrevistas en inglés con voz del navegador y feedback IA</h3>
+        <p class="obs"><strong>Problema:</strong> Quienes aprenden inglés saben gramática básica pero se bloquean al hablar en entrevistas reales por falta de práctica oral diaria sin costo.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Combinar Web Speech API (reconocimiento y síntesis de voz nativos del navegador, Q0) con evaluación instantánea vía Groq/OpenRouter :free para corregir fluidez, pronunciación y vocabulario.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> GitHub Pages / Vercel · Web Speech API</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q84,000</strong><small>US$10,909</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q76,400</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q65/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="2" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/02-oralenglish-coach-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-03" data-num="3" data-cluster="educacion" data-stype="api_free" data-search="resumentesis pro analizador de artículos académicos que genera mapas conceptuales y citas apa revisar 50 artículos científicos para el marco teórico consume semanas y genera errores frecuentes al citar en apa 7. una web app gratuita que recibe texto o pdf académico, extrae tesis, metodología, hallazgos y genera un mapa conceptual mermaid + ficha bibliográfica apa 7 lista para copiar. tesistas, investigadores y estudiantes de posgrado educación e idiomas api ia gratis (:free / gemini / groq) vercel hobby · gemini 2.5 flash capa gratuita / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/03.jpg" alt="ResumenTesis Pro" loading="lazy">
+        <span class="pill-cat">Educación e Idiomas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 03 · ResumenTesis Pro</span>
+          <span class="status-badge" data-status-badge="3">Disponible · Q250</span>
+        </div>
+        <h3>Analizador de artículos académicos que genera mapas conceptuales y citas APA</h3>
+        <p class="obs"><strong>Problema:</strong> Revisar 50 artículos científicos para el marco teórico consume semanas y genera errores frecuentes al citar en APA 7.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Una web app gratuita que recibe texto o PDF académico, extrae tesis, metodología, hallazgos y genera un mapa conceptual Mermaid + ficha bibliográfica APA 7 lista para copiar.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel Hobby · Gemini 2.5 Flash capa gratuita / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q78,000</strong><small>US$10,130</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q71,000</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q75/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="3" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/03-resumentesis-pro-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-04" data-num="4" data-cluster="educacion" data-stype="api_free" data-search="profeplan cnb generador gratuito de planificaciones didácticas y rúbricas escolares los maestros dedican entre 6 y 10 horas cada fin de semana redactando planificaciones semanales, indicadores de logro y rúbricas en word. una web app enfocada en el currículo escolar que genera en 20 segundos planes de clase, actividades dinámicas y rúbricas imprimibles en pdf listas para entregar a dirección. docentes de primaria, básicos y diversificado educación e idiomas api ia gratis (:free / gemini / groq) cloudflare pages / vercel · openrouter :free / gemini capa gratuita">
+      <div class="card-media">
+        <img src="assets/img/04.jpg" alt="ProfePlan CNB" loading="lazy">
+        <span class="pill-cat">Educación e Idiomas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 04 · ProfePlan CNB</span>
+          <span class="status-badge" data-status-badge="4">Disponible · Q250</span>
+        </div>
+        <h3>Generador gratuito de planificaciones didácticas y rúbricas escolares</h3>
+        <p class="obs"><strong>Problema:</strong> Los maestros dedican entre 6 y 10 horas cada fin de semana redactando planificaciones semanales, indicadores de logro y rúbricas en Word.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Una web app enfocada en el currículo escolar que genera en 20 segundos planes de clase, actividades dinámicas y rúbricas imprimibles en PDF listas para entregar a dirección.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Cloudflare Pages / Vercel · OpenRouter :free / Gemini capa gratuita</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q90,000</strong><small>US$11,688</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q81,000</strong><small>Margen 90%</small></div>
+          <div><span>Monetización</span><strong>Q50/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="4" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/04-profeplan-cnb-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-05" data-num="5" data-cluster="educacion" data-stype="browser" data-search="lectorrápido ia app web que transforma libros y ensayos en resúmenes auditivos y tarjetas anki la gente compra o descarga libros digitales que nunca termina por falta de tiempo, y pocos convierten lo leído en retención a largo plazo. procesar capítulos pegados o archivos epub/txt en el navegador para producir síntesis de 5 minutos narradas con voz web speech y tarjetas exportables `.apkg`/csv para anki. lectores ocupados, opositores y autodidactas educación e idiomas 100% navegador (web speech / js / local) vercel / netlify gratis · gemini api gratuita / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/05.jpg" alt="LectorRápido IA" loading="lazy">
+        <span class="pill-cat">Educación e Idiomas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 05 · LectorRápido IA</span>
+          <span class="status-badge" data-status-badge="5">Disponible · Q250</span>
+        </div>
+        <h3>App web que transforma libros y ensayos en resúmenes auditivos y tarjetas Anki</h3>
+        <p class="obs"><strong>Problema:</strong> La gente compra o descarga libros digitales que nunca termina por falta de tiempo, y pocos convierten lo leído en retención a largo plazo.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Procesar capítulos pegados o archivos EPUB/TXT en el navegador para producir síntesis de 5 minutos narradas con voz Web Speech y tarjetas exportables `.apkg`/CSV para Anki.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel / Netlify gratis · Gemini API gratuita / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q64,000</strong><small>US$8,312</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q58,000</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q40/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="5" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/05-lectorrapido-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-06" data-num="6" data-cluster="negocios" data-stype="browser" data-search="cotizarápido ia generador instantáneo de cotizaciones en pdf desde nota de voz o texto muchos profesionales pierden clientes porque tardan 2 o 3 días en sentarse a redactar una cotización formal en word o excel. dictar por micrófono (web speech api) lo que pide el cliente y dejar que la ia estructure partidas, precios, condiciones de pago y genere un pdf limpio listo para enviar por whatsapp en 60 segundos. técnicos, contratistas, diseñadores, fotógrafos y pymes negocios y marketing 100% navegador (web speech / js / local) vercel hobby · web speech api del navegador">
+      <div class="card-media">
+        <img src="assets/img/06.jpg" alt="CotizaRápido IA" loading="lazy">
+        <span class="pill-cat">Negocios y Marketing</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 06 · CotizaRápido IA</span>
+          <span class="status-badge" data-status-badge="6">Disponible · Q250</span>
+        </div>
+        <h3>Generador instantáneo de cotizaciones en PDF desde nota de voz o texto</h3>
+        <p class="obs"><strong>Problema:</strong> Muchos profesionales pierden clientes porque tardan 2 o 3 días en sentarse a redactar una cotización formal en Word o Excel.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Dictar por micrófono (Web Speech API) lo que pide el cliente y dejar que la IA estructure partidas, precios, condiciones de pago y genere un PDF limpio listo para enviar por WhatsApp en 60 segundos.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel Hobby · Web Speech API del navegador</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q108,000</strong><small>US$14,026</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q97,200</strong><small>Margen 90%</small></div>
+          <div><span>Monetización</span><strong>Q75/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="6" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/06-cotizarapido-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-07" data-num="7" data-cluster="negocios" data-stype="fullstack_free" data-search="whatsappcatalog ia creador de catálogos web con textos persuasivos y carrito directo a whatsapp emprendedores suben fotos sueltas a estados de whatsapp sin precios claros ni descripciones vendedoras, perdiendo pedidos por fricción. subir lista simple de productos; la ia redacta títulos atractivos y descripciones orientadas a beneficios, y genera un enlace web ligero con carrito que arma el pedido exacto en whatsapp. tiendas de barrio, reposterías, boutiques y emprendedores negocios y marketing vercel + bd gratis (supabase / upstash) vercel gratis · gemini capa gratuita / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/07.jpg" alt="WhatsAppCatalog IA" loading="lazy">
+        <span class="pill-cat">Negocios y Marketing</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 07 · WhatsAppCatalog IA</span>
+          <span class="status-badge" data-status-badge="7">Disponible · Q250</span>
+        </div>
+        <h3>Creador de catálogos web con textos persuasivos y carrito directo a WhatsApp</h3>
+        <p class="obs"><strong>Problema:</strong> Emprendedores suben fotos sueltas a estados de WhatsApp sin precios claros ni descripciones vendedoras, perdiendo pedidos por fricción.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Subir lista simple de productos; la IA redacta títulos atractivos y descripciones orientadas a beneficios, y genera un enlace web ligero con carrito que arma el pedido exacto en WhatsApp.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini capa gratuita / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q114,000</strong><small>US$14,805</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q102,600</strong><small>Margen 90%</small></div>
+          <div><span>Monetización</span><strong>Q85/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="7" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/07-whatsappcatalog-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-08" data-num="8" data-cluster="negocios" data-stype="api_free" data-search="guiontiktok viral generador de guiones cronometrados de 30–60 s con ganchos y hashtags los dueños de negocios saben que deben publicar en tiktok y reels, pero frente a la cámara no saben qué decir en los primeros 3 segundos. introducir el producto y ciudad; la app genera un guion dividido segundo a segundo (gancho, problema, demostración, cta), teleprompter integrado en pantalla y hashtags locales. comercios locales, creadores y consultores negocios y marketing api ia gratis (:free / gemini / groq) cloudflare pages / vercel · groq llama / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/08.jpg" alt="GuionTikTok Viral" loading="lazy">
+        <span class="pill-cat">Negocios y Marketing</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 08 · GuionTikTok Viral</span>
+          <span class="status-badge" data-status-badge="8">Disponible · Q250</span>
+        </div>
+        <h3>Generador de guiones cronometrados de 30–60 s con ganchos y hashtags</h3>
+        <p class="obs"><strong>Problema:</strong> Los dueños de negocios saben que deben publicar en TikTok y Reels, pero frente a la cámara no saben qué decir en los primeros 3 segundos.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Introducir el producto y ciudad; la app genera un guion dividido segundo a segundo (gancho, problema, demostración, CTA), teleprompter integrado en pantalla y hashtags locales.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Cloudflare Pages / Vercel · Groq Llama / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q96,000</strong><small>US$12,468</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q87,360</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q65/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="8" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/08-guiontiktok-viral-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-09" data-num="9" data-cluster="negocios" data-stype="api_free" data-search="reseñamaster ia asistente que responde reseñas de google maps y redacta posts locales responder reseñas positivas y negativas con empatía y palabras clave mejora el posicionamiento local, pero los dueños no tienen tiempo de redactar cada respuesta. pegar cualquier reseña (de 1 a 5 estrellas) y elegir tono; la app devuelve 3 respuestas listas para copiar que protegen la reputación y refuerzan el seo local en google maps. restaurantes, clínicas dentales, hoteles y talleres negocios y marketing api ia gratis (:free / gemini / groq) vercel gratis · gemini api gratuita / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/09.jpg" alt="ReseñaMaster IA" loading="lazy">
+        <span class="pill-cat">Negocios y Marketing</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 09 · ReseñaMaster IA</span>
+          <span class="status-badge" data-status-badge="9">Disponible · Q250</span>
+        </div>
+        <h3>Asistente que responde reseñas de Google Maps y redacta posts locales</h3>
+        <p class="obs"><strong>Problema:</strong> Responder reseñas positivas y negativas con empatía y palabras clave mejora el posicionamiento local, pero los dueños no tienen tiempo de redactar cada respuesta.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Pegar cualquier reseña (de 1 a 5 estrellas) y elegir tono; la app devuelve 3 respuestas listas para copiar que protegen la reputación y refuerzan el SEO local en Google Maps.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini API gratuita / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q76,000</strong><small>US$9,870</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q69,160</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q60/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="9" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/09-resenamaster-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-10" data-num="10" data-cluster="negocios" data-stype="api_free" data-search="landingexprés ia generador de páginas web comerciales listas en html en 3 minutos muchos proyectos se frenan semanas esperando un sitio web sencillo porque pagar q3,000–q8,000 por una landing inicial resulta desproporcionado para validar. responder 5 preguntas sobre la oferta y generar en segundos una página html profesional autocontenida con botón de whatsapp lista para subir gratis a vercel o netlify drop. emprendedores, profesionales independientes y lanzamientos rápidos negocios y marketing api ia gratis (:free / gemini / groq) vercel hobby · openrouter :free / gemini free tier">
+      <div class="card-media">
+        <img src="assets/img/10.jpg" alt="LandingExprés IA" loading="lazy">
+        <span class="pill-cat">Negocios y Marketing</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 10 · LandingExprés IA</span>
+          <span class="status-badge" data-status-badge="10">Disponible · Q250</span>
+        </div>
+        <h3>Generador de páginas web comerciales listas en HTML en 3 minutos</h3>
+        <p class="obs"><strong>Problema:</strong> Muchos proyectos se frenan semanas esperando un sitio web sencillo porque pagar Q3,000–Q8,000 por una landing inicial resulta desproporcionado para validar.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Responder 5 preguntas sobre la oferta y generar en segundos una página HTML profesional autocontenida con botón de WhatsApp lista para subir gratis a Vercel o Netlify Drop.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel Hobby · OpenRouter :free / Gemini free tier</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q120,000</strong><small>US$15,584</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q108,000</strong><small>Margen 90%</small></div>
+          <div><span>Monetización</span><strong>Q120/web</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="10" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/10-landingexpres-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-11" data-num="11" data-cluster="productividad" data-stype="api_free" data-search="revisacontrato ia detector de cláusulas abusivas y riesgos en contratos de alquiler o servicios la mayoría firma contratos de arrendamiento o prestación de servicios sin entender penalizaciones ocultas, renovaciones automáticas o cesiones de derechos. subir o pegar el contrato en la app web para recibir un semáforo de riesgos (alto, medio, bajo) en lenguaje sencillo y sugerencias de contrapropuesta amable (con aviso educativo no sustitutivo de abogado). inquilinos, freelancers y pequeñas empresas productividad y documentos api ia gratis (:free / gemini / groq) vercel gratis · pdf.js + mammoth.js en navegador">
+      <div class="card-media">
+        <img src="assets/img/11.jpg" alt="RevisaContrato IA" loading="lazy">
+        <span class="pill-cat">Productividad y Documentos</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 11 · RevisaContrato IA</span>
+          <span class="status-badge" data-status-badge="11">Disponible · Q250</span>
+        </div>
+        <h3>Detector de cláusulas abusivas y riesgos en contratos de alquiler o servicios</h3>
+        <p class="obs"><strong>Problema:</strong> La mayoría firma contratos de arrendamiento o prestación de servicios sin entender penalizaciones ocultas, renovaciones automáticas o cesiones de derechos.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Subir o pegar el contrato en la app web para recibir un semáforo de riesgos (alto, medio, bajo) en lenguaje sencillo y sugerencias de contrapropuesta amable (con aviso educativo no sustitutivo de abogado).</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · PDF.js + Mammoth.js en navegador</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q98,000</strong><small>US$12,727</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q89,180</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q75/revisión</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="11" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/11-revisacontrato-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-12" data-num="12" data-cluster="productividad" data-stype="browser" data-search="actareunión flash transcriptor y generador automático de minutas y acuerdos en el navegador las reuniones terminan sin acuerdos claros porque nadie quiere perder tiempo redactando actas, responsables y fechas límite. capturar dictado en vivo con web speech api o pegar notas desordenadas y generar en un clic un acta ejecutiva con tabla de responsables, entregables y fechas lista para correo o whatsapp. equipos remotos, juntas directivas, condominios y consultores productividad y documentos 100% navegador (web speech / js / local) cloudflare pages / vercel · web speech api en navegador">
+      <div class="card-media">
+        <img src="assets/img/12.jpg" alt="ActaReunión Flash" loading="lazy">
+        <span class="pill-cat">Productividad y Documentos</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 12 · ActaReunión Flash</span>
+          <span class="status-badge" data-status-badge="12">Disponible · Q250</span>
+        </div>
+        <h3>Transcriptor y generador automático de minutas y acuerdos en el navegador</h3>
+        <p class="obs"><strong>Problema:</strong> Las reuniones terminan sin acuerdos claros porque nadie quiere perder tiempo redactando actas, responsables y fechas límite.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Capturar dictado en vivo con Web Speech API o pegar notas desordenadas y generar en un clic un acta ejecutiva con tabla de responsables, entregables y fechas lista para correo o WhatsApp.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Cloudflare Pages / Vercel · Web Speech API en navegador</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q88,000</strong><small>US$11,429</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q80,080</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q65/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="12" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/12-actareunion-flash-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-13" data-num="13" data-cluster="productividad" data-stype="api_free" data-search="correoejecutivo ia reescritor de correos difíciles en tono diplomático, firme o comercial cobrar una factura vencida, rechazar una propuesta o responder a un cliente molesto consume energía emocional y puede dañar relaciones si el tono falla. escribir el borrador crudo en 2 líneas, elegir el objetivo (cobranza amable, rechazo diplomático, seguimiento comercial) y obtener 3 versiones impecables listas para enviar. oficinistas, gerentes, vendedores y atención al cliente productividad y documentos api ia gratis (:free / gemini / groq) github pages / vercel · groq llama 3 / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/13.jpg" alt="CorreoEjecutivo IA" loading="lazy">
+        <span class="pill-cat">Productividad y Documentos</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 13 · CorreoEjecutivo IA</span>
+          <span class="status-badge" data-status-badge="13">Disponible · Q250</span>
+        </div>
+        <h3>Reescritor de correos difíciles en tono diplomático, firme o comercial</h3>
+        <p class="obs"><strong>Problema:</strong> Cobrar una factura vencida, rechazar una propuesta o responder a un cliente molesto consume energía emocional y puede dañar relaciones si el tono falla.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Escribir el borrador crudo en 2 líneas, elegir el objetivo (cobranza amable, rechazo diplomático, seguimiento comercial) y obtener 3 versiones impecables listas para enviar.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> GitHub Pages / Vercel · Groq Llama 3 / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q68,000</strong><small>US$8,831</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q61,880</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q45/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="13" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/13-correoejecutivo-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-14" data-num="14" data-cluster="productividad" data-stype="api_free" data-search="excelfórmula mágica traductor de español cotidiano a fórmulas complejas de excel y google sheets millones de usuarios luchan a diario con buscarv, indice/coincidir, si anidados o tablas dinámicas porque nadie recuerda la sintaxis exacta en español. describir en español qué se necesita calcular (&quot;sumar ventas de enero si el vendedor es ana&quot;) y recibir la fórmula exacta en español e inglés, explicación paso a paso y depurador de errores `#n/a` o `#¡valor!`. contadores, administradores, analistas y estudiantes productividad y documentos api ia gratis (:free / gemini / groq) vercel gratis · gemini api gratuita / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/14.jpg" alt="ExcelFórmula Mágica" loading="lazy">
+        <span class="pill-cat">Productividad y Documentos</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 14 · ExcelFórmula Mágica</span>
+          <span class="status-badge" data-status-badge="14">Disponible · Q250</span>
+        </div>
+        <h3>Traductor de español cotidiano a fórmulas complejas de Excel y Google Sheets</h3>
+        <p class="obs"><strong>Problema:</strong> Millones de usuarios luchan a diario con BUSCARV, INDICE/COINCIDIR, SI anidados o tablas dinámicas porque nadie recuerda la sintaxis exacta en español.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Describir en español qué se necesita calcular (&quot;sumar ventas de enero si el vendedor es Ana&quot;) y recibir la fórmula exacta en español e inglés, explicación paso a paso y depurador de errores `#N/A` o `#¡VALOR!`.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini API gratuita / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q82,000</strong><small>US$10,649</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q74,620</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q45/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="14" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/14-excelformula-magica-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-15" data-num="15" data-cluster="productividad" data-stype="api_free" data-search="ordengastos foto lector web de fotos de facturas y recibos que exporta tabla mensual a excel/csv al cierre de mes la gente acumula bolsas de tickets de gasolina y supermercado y pierde una tarde tecleando fechas, nit y montos en excel. subir la foto del recibo desde el celular; un modelo multimodal gratuito (gemini flash free tier) extrae comercio, fecha, monto y categoría y descarga el csv listo para excel. pequeños contribuyentes, viáticos corporativos y familias productividad y documentos api ia gratis (:free / gemini / groq) vercel hobby · gemini flash capa gratuita">
+      <div class="card-media">
+        <img src="assets/img/15.jpg" alt="OrdenGastos Foto" loading="lazy">
+        <span class="pill-cat">Productividad y Documentos</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 15 · OrdenGastos Foto</span>
+          <span class="status-badge" data-status-badge="15">Disponible · Q250</span>
+        </div>
+        <h3>Lector web de fotos de facturas y recibos que exporta tabla mensual a Excel/CSV</h3>
+        <p class="obs"><strong>Problema:</strong> Al cierre de mes la gente acumula bolsas de tickets de gasolina y supermercado y pierde una tarde tecleando fechas, NIT y montos en Excel.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Subir la foto del recibo desde el celular; un modelo multimodal gratuito (Gemini Flash free tier) extrae comercio, fecha, monto y categoría y descarga el CSV listo para Excel.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel Hobby · Gemini Flash capa gratuita</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q102,000</strong><small>US$13,247</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q91,800</strong><small>Margen 90%</small></div>
+          <div><span>Monetización</span><strong>Q55/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="15" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/15-ordengastos-foto-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-16" data-num="16" data-cluster="carrera" data-stype="api_free" data-search="cvfiltro ats auditor y reescritor de currículums contra vacantes reales para filtros ats candidatos capaces son descartados antes de que un humano lea su cv porque carecen de palabras clave de la vacante y verbos de impacto. pegar el cv actual y la descripción del puesto; la app calcula compatibilidad 0–100%, detecta vacíos y reescribe los logros listo para imprimir en pdf minimalista ats. buscadores de empleo y recién graduados carrera y empleo api ia gratis (:free / gemini / groq) vercel gratis · openrouter :free / gemini free tier">
+      <div class="card-media">
+        <img src="assets/img/16.jpg" alt="CVFiltro ATS" loading="lazy">
+        <span class="pill-cat">Carrera y Empleo</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 16 · CVFiltro ATS</span>
+          <span class="status-badge" data-status-badge="16">Disponible · Q250</span>
+        </div>
+        <h3>Auditor y reescritor de currículums contra vacantes reales para filtros ATS</h3>
+        <p class="obs"><strong>Problema:</strong> Candidatos capaces son descartados antes de que un humano lea su CV porque carecen de palabras clave de la vacante y verbos de impacto.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Pegar el CV actual y la descripción del puesto; la app calcula compatibilidad 0–100%, detecta vacíos y reescribe los logros listo para imprimir en PDF minimalista ATS.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · OpenRouter :free / Gemini free tier</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q94,000</strong><small>US$12,208</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q85,540</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q85/paquete</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="16" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/16-cvfiltro-ats-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-17" data-num="17" data-cluster="carrera" data-stype="browser" data-search="entrevistasim ia entrenador interactivo de entrevistas laborales por industria con puntaje muchos candidatos improvisan respuestas a preguntas conductuales difíciles (&quot;¿cuál es tu mayor debilidad?&quot;) y pierden oportunidades por nervios. simular una entrevista de 6 preguntas específicas para el puesto deseado (por voz o texto), calificando claridad, método star y seguridad con respuestas modelo mejoradas. profesionales en transición laboral y jóvenes graduados carrera y empleo 100% navegador (web speech / js / local) cloudflare pages / vercel · web speech api gratuita">
+      <div class="card-media">
+        <img src="assets/img/17.jpg" alt="EntrevistaSim IA" loading="lazy">
+        <span class="pill-cat">Carrera y Empleo</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 17 · EntrevistaSim IA</span>
+          <span class="status-badge" data-status-badge="17">Disponible · Q250</span>
+        </div>
+        <h3>Entrenador interactivo de entrevistas laborales por industria con puntaje</h3>
+        <p class="obs"><strong>Problema:</strong> Muchos candidatos improvisan respuestas a preguntas conductuales difíciles (&quot;¿cuál es tu mayor debilidad?&quot;) y pierden oportunidades por nervios.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Simular una entrevista de 6 preguntas específicas para el puesto deseado (por voz o texto), calificando claridad, método STAR y seguridad con respuestas modelo mejoradas.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Cloudflare Pages / Vercel · Web Speech API gratuita</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q74,000</strong><small>US$9,610</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q67,340</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q60/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="17" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/17-entrevistasim-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-18" data-num="18" data-cluster="carrera" data-stype="api_free" data-search="biolinkedin pro optimizador de perfiles de linkedin, titulares y publicaciones de autoridad la mayoría usa linkedin como un cv estático y aburrido, perdiendo visibilidad orgánica frente a clientes y reclutadores. introducir experiencia y objetivo profesional para generar titular magnético, sección &quot;acerca de&quot; narrativa y 10 ideas de publicaciones de autoridad listas para la semana. consultores, ejecutivos, vendedores b2b y freelancers carrera y empleo api ia gratis (:free / gemini / groq) vercel gratis · gemini api gratuita / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/18.jpg" alt="BioLinkedIn Pro" loading="lazy">
+        <span class="pill-cat">Carrera y Empleo</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 18 · BioLinkedIn Pro</span>
+          <span class="status-badge" data-status-badge="18">Disponible · Q250</span>
+        </div>
+        <h3>Optimizador de perfiles de LinkedIn, titulares y publicaciones de autoridad</h3>
+        <p class="obs"><strong>Problema:</strong> La mayoría usa LinkedIn como un CV estático y aburrido, perdiendo visibilidad orgánica frente a clientes y reclutadores.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Introducir experiencia y objetivo profesional para generar titular magnético, sección &quot;Acerca de&quot; narrativa y 10 ideas de publicaciones de autoridad listas para la semana.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini API gratuita / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q78,000</strong><small>US$10,130</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q70,980</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q65/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="18" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/18-biolinkedin-pro-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-19" data-num="19" data-cluster="carrera" data-stype="api_free" data-search="portafolioinstant ia creador de portafolios web minimalistas para freelancers a partir de su cv freelancers pierden contratos bien pagados porque envían archivos pesados por correo en lugar de compartir un portafolio web profesional. pegar el cv y 3 proyectos clave; la app redacta estudios de caso breves y exporta una web de portafolio minimalista en un solo archivo html lista para alojar gratis en github pages o vercel. diseñadores, redactores, programadores, arquitectos y fotógrafos carrera y empleo api ia gratis (:free / gemini / groq) vercel gratis · openrouter :free / gemini free tier">
+      <div class="card-media">
+        <img src="assets/img/19.jpg" alt="PortafolioInstant IA" loading="lazy">
+        <span class="pill-cat">Carrera y Empleo</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 19 · PortafolioInstant IA</span>
+          <span class="status-badge" data-status-badge="19">Disponible · Q250</span>
+        </div>
+        <h3>Creador de portafolios web minimalistas para freelancers a partir de su CV</h3>
+        <p class="obs"><strong>Problema:</strong> Freelancers pierden contratos bien pagados porque envían archivos pesados por correo en lugar de compartir un portafolio web profesional.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Pegar el CV y 3 proyectos clave; la app redacta estudios de caso breves y exporta una web de portafolio minimalista en un solo archivo HTML lista para alojar gratis en GitHub Pages o Vercel.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · OpenRouter :free / Gemini free tier</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q86,000</strong><small>US$11,169</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q78,260</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q95/portafolio</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="19" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/19-portafolioinstant-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-20" data-num="20" data-cluster="carrera" data-stype="api_free" data-search="negociasalario ia simulador de negociación salarial con guiones y contraargumentos aceptar la primera oferta salarial por miedo o falta de argumentos estructurados cuesta miles de quetzales al año. ingresar puesto, logros recientes y rango deseado; la app prepara un dosier de argumentos cuantificados, correo de contraoferta y simulador de objeciones del reclutador. empleados que buscan aumento y candidatos con oferta laboral carrera y empleo api ia gratis (:free / gemini / groq) vercel / netlify gratis · groq / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/20.jpg" alt="NegociaSalario IA" loading="lazy">
+        <span class="pill-cat">Carrera y Empleo</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 20 · NegociaSalario IA</span>
+          <span class="status-badge" data-status-badge="20">Disponible · Q250</span>
+        </div>
+        <h3>Simulador de negociación salarial con guiones y contraargumentos</h3>
+        <p class="obs"><strong>Problema:</strong> Aceptar la primera oferta salarial por miedo o falta de argumentos estructurados cuesta miles de quetzales al año.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Ingresar puesto, logros recientes y rango deseado; la app prepara un dosier de argumentos cuantificados, correo de contraoferta y simulador de objeciones del reclutador.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel / Netlify gratis · Groq / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q66,000</strong><small>US$8,571</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q60,060</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q75/sesión</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="20" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/20-negociasalario-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-21" data-num="21" data-cluster="creatividad" data-stype="api_free" data-search="correctorrae ia corrector ortotipográfico y de estilo en español con explicaciones didácticas los correctores genéricos corrigen tildes obvias pero pasan por alto gerundios mal usados, dequeísmos, puntuación y cacofonías. pegar cualquier texto en español para recibir versión pulida con control de cambios visual y explicación clara de cada mejora basada en la norma panhispánica. autores, docentes, periodistas, estudiantes y oficinas creatividad y contenido api ia gratis (:free / gemini / groq) vercel gratis · gemini free tier / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/21.jpg" alt="CorrectorRAE IA" loading="lazy">
+        <span class="pill-cat">Creatividad y Contenido</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 21 · CorrectorRAE IA</span>
+          <span class="status-badge" data-status-badge="21">Disponible · Q250</span>
+        </div>
+        <h3>Corrector ortotipográfico y de estilo en español con explicaciones didácticas</h3>
+        <p class="obs"><strong>Problema:</strong> Los correctores genéricos corrigen tildes obvias pero pasan por alto gerundios mal usados, dequeísmos, puntuación y cacofonías.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Pegar cualquier texto en español para recibir versión pulida con control de cambios visual y explicación clara de cada mejora basada en la norma panhispánica.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini free tier / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q92,000</strong><small>US$11,948</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q83,720</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q55/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="21" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/21-correctorrae-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-22" data-num="22" data-cluster="creatividad" data-stype="api_free" data-search="cuentoinfantil studio generador de cuentos ilustrados personalizados con el nombre de cada niño a los niños les fascina ser protagonistas de sus historias antes de dormir, pero los libros personalizados impresos son costosos y tardan semanas. elegir nombre, edad, valor a enseñar y mascota; la app genera un cuento ilustrado listo para leer en tablet o imprimir en pdf como librito en casa. padres, abuelos y maestros de preprimaria creatividad y contenido api ia gratis (:free / gemini / groq) cloudflare pages / vercel · gemini free tier / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/22.jpg" alt="CuentoInfantil Studio" loading="lazy">
+        <span class="pill-cat">Creatividad y Contenido</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 22 · CuentoInfantil Studio</span>
+          <span class="status-badge" data-status-badge="22">Disponible · Q250</span>
+        </div>
+        <h3>Generador de cuentos ilustrados personalizados con el nombre de cada niño</h3>
+        <p class="obs"><strong>Problema:</strong> A los niños les fascina ser protagonistas de sus historias antes de dormir, pero los libros personalizados impresos son costosos y tardan semanas.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Elegir nombre, edad, valor a enseñar y mascota; la app genera un cuento ilustrado listo para leer en tablet o imprimir en PDF como librito en casa.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Cloudflare Pages / Vercel · Gemini free tier / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q88,000</strong><small>US$11,429</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q79,200</strong><small>Margen 90%</small></div>
+          <div><span>Monetización</span><strong>Q45/cuento</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="22" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/22-cuentoinfantil-studio-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-23" data-num="23" data-cluster="creatividad" data-stype="api_free" data-search="podcastguion ia estructurador de episodios de podcast, escaletas, preguntas y notas muchos podcasts abandonan tras el episodio 5 porque investigar, estructurar preguntas y redactar las notas del programa toma demasiadas horas. ingresar el tema o perfil del invitado para generar en 30 segundos escaleta cronometrada, 12 preguntas incisivas, títulos seo, descripción para spotify y 5 clips sugeridos. podcasters independientes, iglesias, coaches y marcas creatividad y contenido api ia gratis (:free / gemini / groq) vercel gratis · groq / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/23.jpg" alt="PodcastGuion IA" loading="lazy">
+        <span class="pill-cat">Creatividad y Contenido</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 23 · PodcastGuion IA</span>
+          <span class="status-badge" data-status-badge="23">Disponible · Q250</span>
+        </div>
+        <h3>Estructurador de episodios de podcast, escaletas, preguntas y notas</h3>
+        <p class="obs"><strong>Problema:</strong> Muchos podcasts abandonan tras el episodio 5 porque investigar, estructurar preguntas y redactar las notas del programa toma demasiadas horas.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Ingresar el tema o perfil del invitado para generar en 30 segundos escaleta cronometrada, 12 preguntas incisivas, títulos SEO, descripción para Spotify y 5 clips sugeridos.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Groq / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q64,000</strong><small>US$8,312</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q58,240</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q55/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="23" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/23-podcastguion-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-24" data-num="24" data-cluster="creatividad" data-stype="api_free" data-search="newslettercurador ia compilador de enlaces y notas en boletines html listos para enviar mantener un boletín semanal de calidad exige resumir múltiples fuentes y maquetarlo en html limpio que no se rompa en gmail u outlook. pegar 5 artículos o notas brutas; la app sintetiza cada pieza con voz editorial uniforme y genera el código html responsive listo para pegar en substack, mailchimp o brevo (todos con plan gratis). consultores, asociaciones, academias y creadores de boletines creatividad y contenido api ia gratis (:free / gemini / groq) vercel gratis · gemini free tier / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/24.jpg" alt="NewsletterCurador IA" loading="lazy">
+        <span class="pill-cat">Creatividad y Contenido</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 24 · NewsletterCurador IA</span>
+          <span class="status-badge" data-status-badge="24">Disponible · Q250</span>
+        </div>
+        <h3>Compilador de enlaces y notas en boletines HTML listos para enviar</h3>
+        <p class="obs"><strong>Problema:</strong> Mantener un boletín semanal de calidad exige resumir múltiples fuentes y maquetarlo en HTML limpio que no se rompa en Gmail u Outlook.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Pegar 5 artículos o notas brutas; la app sintetiza cada pieza con voz editorial uniforme y genera el código HTML responsive listo para pegar en Substack, Mailchimp o Brevo (todos con plan gratis).</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini free tier / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q76,000</strong><small>US$9,870</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q69,160</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q70/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="24" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/24-newslettercurador-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-25" data-num="25" data-cluster="creatividad" data-stype="api_free" data-search="traducetono ia traductor contextual que preserva modismos, humor y registro profesional los traductores literales producen textos robóticos que delatan falta de naturalidad al tratar con clientes internacionales en inglés, francés o portugués. traducir lado a lado permitiendo elegir registro (ejecutivo, cálido, persuasivo, académico) y explicando matices culturales para sonar verdaderamente nativo. exportadores, freelancers bilingües, hoteles y creadores creatividad y contenido api ia gratis (:free / gemini / groq) cloudflare pages / vercel · gemini free tier / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/25.jpg" alt="TraduceTono IA" loading="lazy">
+        <span class="pill-cat">Creatividad y Contenido</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 25 · TraduceTono IA</span>
+          <span class="status-badge" data-status-badge="25">Disponible · Q250</span>
+        </div>
+        <h3>Traductor contextual que preserva modismos, humor y registro profesional</h3>
+        <p class="obs"><strong>Problema:</strong> Los traductores literales producen textos robóticos que delatan falta de naturalidad al tratar con clientes internacionales en inglés, francés o portugués.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Traducir lado a lado permitiendo elegir registro (ejecutivo, cálido, persuasivo, académico) y explicando matices culturales para sonar verdaderamente nativo.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Cloudflare Pages / Vercel · Gemini free tier / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q72,000</strong><small>US$9,351</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q65,520</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q50/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="25" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/25-traducetono-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-26" data-num="26" data-cluster="vida" data-stype="api_free" data-search="menúrefri ia planificador semanal de comidas y lista de súper con lo que ya tienes en casa los hogares desperdician entre 15% y 25% de sus compras de comida y caen en pedidos caros a última hora por no saber qué cocinar cada noche. indicar ingredientes disponibles en la refrigeradora, presupuesto semanal y número de personas; la app arma un menú de 5 días con recetas rápidas de 20 min y lista exacta de compras. familias, solteros ocupados y personas cuidando presupuesto vida cotidiana y finanzas api ia gratis (:free / gemini / groq) vercel hobby · openrouter :free / gemini free tier">
+      <div class="card-media">
+        <img src="assets/img/26.jpg" alt="MenúRefri IA" loading="lazy">
+        <span class="pill-cat">Vida Cotidiana y Finanzas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 26 · MenúRefri IA</span>
+          <span class="status-badge" data-status-badge="26">Disponible · Q250</span>
+        </div>
+        <h3>Planificador semanal de comidas y lista de súper con lo que ya tienes en casa</h3>
+        <p class="obs"><strong>Problema:</strong> Los hogares desperdician entre 15% y 25% de sus compras de comida y caen en pedidos caros a última hora por no saber qué cocinar cada noche.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Indicar ingredientes disponibles en la refrigeradora, presupuesto semanal y número de personas; la app arma un menú de 5 días con recetas rápidas de 20 min y lista exacta de compras.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel Hobby · OpenRouter :free / Gemini free tier</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q82,000</strong><small>US$10,649</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q74,620</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q35/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="26" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/26-menurefri-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-27" data-num="27" data-cluster="vida" data-stype="browser" data-search="presupuestocero ia coach de finanzas personales que detecta gastos hormiga desde tu csv mucha gente gana bien pero llega sin ahorros a fin de mes porque no visualiza cuánto se fuga en suscripciones, cafés y entregas. cargar el archivo csv del banco (procesado 100% en el navegador para máxima privacidad); la app clasifica gastos, dibuja gráficas claras y la ia propone un plan realista de ahorro en 30 días. jóvenes profesionales y familias que quieren ahorrar vida cotidiana y finanzas 100% navegador (web speech / js / local) github pages / vercel · chart.js en cliente">
+      <div class="card-media">
+        <img src="assets/img/27.jpg" alt="PresupuestoCero IA" loading="lazy">
+        <span class="pill-cat">Vida Cotidiana y Finanzas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 27 · PresupuestoCero IA</span>
+          <span class="status-badge" data-status-badge="27">Disponible · Q250</span>
+        </div>
+        <h3>Coach de finanzas personales que detecta gastos hormiga desde tu CSV</h3>
+        <p class="obs"><strong>Problema:</strong> Mucha gente gana bien pero llega sin ahorros a fin de mes porque no visualiza cuánto se fuga en suscripciones, cafés y entregas.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Cargar el archivo CSV del banco (procesado 100% en el navegador para máxima privacidad); la app clasifica gastos, dibuja gráficas claras y la IA propone un plan realista de ahorro en 30 días.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> GitHub Pages / Vercel · Chart.js en cliente</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q86,000</strong><small>US$11,169</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q78,260</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q45/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="27" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/27-presupuestocero-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-28" data-num="28" data-cluster="vida" data-stype="api_free" data-search="itinerarioexpress ia diseñador de rutas de viaje día por día según presupuesto y ritmo planificar un viaje de 4 a 7 días implica abrir 20 pestañas entre blogs, mapas y presupuestos sin lograr un orden lógico por zonas. ingresar destino, días, presupuesto y estilo (familiar, gastronómico, económico); la app arma un itinerario cronológico con tiempos de traslado, estimado de gastos y checklist de equipaje. viajeros independientes, familias y turistas locales vida cotidiana y finanzas api ia gratis (:free / gemini / groq) vercel gratis · gemini free tier / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/28.jpg" alt="ItinerarioExpress IA" loading="lazy">
+        <span class="pill-cat">Vida Cotidiana y Finanzas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 28 · ItinerarioExpress IA</span>
+          <span class="status-badge" data-status-badge="28">Disponible · Q250</span>
+        </div>
+        <h3>Diseñador de rutas de viaje día por día según presupuesto y ritmo</h3>
+        <p class="obs"><strong>Problema:</strong> Planificar un viaje de 4 a 7 días implica abrir 20 pestañas entre blogs, mapas y presupuestos sin lograr un orden lógico por zonas.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Ingresar destino, días, presupuesto y estilo (familiar, gastronómico, económico); la app arma un itinerario cronológico con tiempos de traslado, estimado de gastos y checklist de equipaje.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini free tier / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q78,000</strong><small>US$10,130</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q70,980</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q50/viaje</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="28" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/28-itinerarioexpress-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-29" data-num="29" data-cluster="vida" data-stype="browser" data-search="rutinacasa ia generador de rutinas de ejercicio sin equipo con temporizador interactivo muchos abandonan el gimnasio por tráfico y cuotas mensuales, y las rutinas genéricas de youtube no se adaptan a su tiempo ni nivel físico. configurar minutos disponibles, nivel y objetivo; la ia diseña una rutina personalizada sin pesas y la web app incluye temporizador por intervalos con alertas sonoras web audio. personas ocupadas que entrenan en casa 15–30 minutos al día vida cotidiana y finanzas 100% navegador (web speech / js / local) cloudflare pages / vercel · web audio api + js puro">
+      <div class="card-media">
+        <img src="assets/img/29.jpg" alt="RutinaCasa IA" loading="lazy">
+        <span class="pill-cat">Vida Cotidiana y Finanzas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 29 · RutinaCasa IA</span>
+          <span class="status-badge" data-status-badge="29">Disponible · Q250</span>
+        </div>
+        <h3>Generador de rutinas de ejercicio sin equipo con temporizador interactivo</h3>
+        <p class="obs"><strong>Problema:</strong> Muchos abandonan el gimnasio por tráfico y cuotas mensuales, y las rutinas genéricas de YouTube no se adaptan a su tiempo ni nivel físico.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Configurar minutos disponibles, nivel y objetivo; la IA diseña una rutina personalizada sin pesas y la web app incluye temporizador por intervalos con alertas sonoras Web Audio.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Cloudflare Pages / Vercel · Web Audio API + JS puro</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q74,000</strong><small>US$9,610</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q67,340</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q39/mes</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="29" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/29-rutinacasa-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" id="ficha-30" data-num="30" data-cluster="vida" data-stype="api_free" data-search="regaloperfecto ia recomendador inteligente de regalos creativos según personalidad y presupuesto elegir un regalo original y útil dentro de un presupuesto concreto genera estrés y termina en compras genéricas de último minuto. responder 4 preguntas sobre la persona (edad, gustos, relación, presupuesto en q) para recibir 8 ideas originales con mensaje de dedicatoria incluido y enlaces de búsqueda/afiliados. compradores en cumpleaños, día de la madre, navidad y amigo secreto vida cotidiana y finanzas api ia gratis (:free / gemini / groq) vercel gratis · gemini free tier / openrouter :free">
+      <div class="card-media">
+        <img src="assets/img/30.jpg" alt="RegaloPerfecto IA" loading="lazy">
+        <span class="pill-cat">Vida Cotidiana y Finanzas</span>
+        <span class="pill-zero">Costo inicial: Q0.00</span>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="ficha-id">App 30 · RegaloPerfecto IA</span>
+          <span class="status-badge" data-status-badge="30">Disponible · Q250</span>
+        </div>
+        <h3>Recomendador inteligente de regalos creativos según personalidad y presupuesto</h3>
+        <p class="obs"><strong>Problema:</strong> Elegir un regalo original y útil dentro de un presupuesto concreto genera estrés y termina en compras genéricas de último minuto.</p>
+        <p class="hyp"><strong>Cómo funciona gratis:</strong> Responder 4 preguntas sobre la persona (edad, gustos, relación, presupuesto en Q) para recibir 8 ideas originales con mensaje de dedicatoria incluido y enlaces de búsqueda/afiliados.</p>
+        <p class="stack-line"><strong>Stack Q0:</strong> Vercel gratis · Gemini free tier / OpenRouter :free</p>
+        <div class="metrics">
+          <div><span>Inversión inicial</span><strong class="zero-txt">Q0.00</strong><small>100% capas gratis</small></div>
+          <div><span>Ingreso Año 1 est.</span><strong>Q68,000</strong><small>US$8,831</small></div>
+          <div><span>Utilidad Neta A1</span><strong>Q61,880</strong><small>Margen 91%</small></div>
+          <div><span>Monetización</span><strong>Q25/tarjeta + afiliados</strong><small>Lanzamiento 7 días</small></div>
+        </div>
+        <div class="card-actions">
+          <button class="buy-plan-btn" data-buy="30" type="button">Comprar blueprint · Q250 →</button>
+          <a class="web-link" href="webs/30-regaloperfecto-ia-web.html">Vista previa web →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="empty hidden" id="emptyState">No se encontraron aplicaciones con ese filtro.</div>
+</main>
+
+<footer>
+  Aplicaciones Web de Inteligencia Artificial Sin Gastar un Solo Centavo · 30 blueprints exclusivos · Stripe Checkout
+</footer>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+(() => {
+  const si = document.getElementById('searchInput');
+  const cf = document.getElementById('clusterFilter');
+  const sf = document.getElementById('stypeFilter');
+  const cp = document.getElementById('countPill');
+  const es = document.getElementById('emptyState');
+  const toast = document.getElementById('toast');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  let soldMap = {};
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('hidden'), 5000);
+  }
+
+  function markSoldUI() {
+    cards.forEach(c => {
+      const num = c.dataset.num;
+      if (soldMap[num]) {
+        c.classList.add('is-sold');
+        const badge = c.querySelector('[data-status-badge]');
+        const btn = c.querySelector('.buy-plan-btn');
+        if (badge) { badge.textContent = 'VENDIDO'; badge.classList.add('sold'); }
+        if (btn) { btn.textContent = 'Blueprint vendido (no disponible)'; btn.disabled = true; btn.classList.add('sold-btn'); }
+      }
+    });
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = si.value.trim().toLowerCase();
+    const cl = cf.value;
+    const st = sf.value;
+    let vis = 0;
+    cards.forEach(c => {
+      const show = (!q || c.dataset.search.includes(q))
+        && (cl === 'all' || c.dataset.cluster === cl)
+        && (st === 'all' || c.dataset.stype === st);
+      c.classList.toggle('hidden', !show);
+      if (show) vis++;
+    });
+    const avail = cards.filter(c => !c.classList.contains('hidden') && !soldMap[c.dataset.num]).length;
+    cp.textContent = `${vis} mostradas · ${avail} disp.`;
+    es.classList.toggle('hidden', vis > 0);
+  }
+
+  async function loadSoldStatuses() {
+    try {
+      const r = await fetch('/api/status', { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        soldMap = d.sold || {};
+        markSoldUI();
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('click', async (ev) => {
+    const btn = ev.target.closest('.buy-plan-btn');
+    if (!btn || btn.disabled) return;
+    const planId = btn.dataset.buy;
+    const origText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Conectando con Stripe...';
+    if (window.location.protocol === 'file:') {
+      btn.disabled = false;
+      btn.textContent = origText;
+      showToast('Abre el sitio desplegado en Vercel (https://...) o con "vercel dev" para usar Stripe.');
+      return;
+    }
+    try {
+      const r = await fetch('/api/create-checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId })
+      });
+      const raw = await r.text();
+      let d = {};
+      try { d = JSON.parse(raw); } catch (_) {}
+      if (r.status === 409) {
+        soldMap[planId] = true;
+        markSoldUI();
+        showToast(d.error || 'Este blueprint ya fue vendido.');
+        return;
+      }
+      if (!r.ok || !d.url) {
+        btn.disabled = false;
+        btn.textContent = origText;
+        const msg = d.error || (r.status === 404
+          ? 'API no encontrada (404). Despliega la carpeta raíz del ZIP (con api/ y package.json), no solo public/.'
+          : `Error del servidor (${r.status}). Revisa Logs y STRIPE_SECRET_KEY en Vercel.`);
+        showToast(msg);
+        return;
+      }
+      window.location.href = d.url;
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = origText;
+      showToast('Error de conexión con /api/create-checkout: ' + (e.message || 'verifica tu red o despliegue en Vercel.'));
+    }
+  });
+
+  si.addEventListener('input', applyFilters);
+  cf.addEventListener('change', applyFilters);
+  sf.addEventListener('change', applyFilters);
+  applyFilters();
+  loadSoldStatuses();
+})();
+</script>
+</body>
+</html>

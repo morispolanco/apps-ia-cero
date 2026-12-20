@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MenúRefri IA — Planificador semanal de comidas y lista de súper con lo que ya tienes en casa</title>
+<style>
+:root{--bg:#F5F6FA;--ink:#0F172A;--mut:#475569;--acc:#4F46E5;--acc2:#059669;--card:#FFFFFF;--bdr:#E2E8F0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+.topbar{background:var(--ink);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;flex-wrap:wrap;gap:10px;}
+.topbar a{color:#A5B4FC;text-decoration:none;font-weight:700;}
+.hero{max-width:1080px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;}
+@media(max-width:820px){.hero{grid-template-columns:1fr;}}
+.badge{display:inline-block;background:#EEF2FF;color:var(--acc);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:14px;}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:14px;}
+.lead{color:var(--mut);font-size:16px;margin-bottom:18px;}
+.hero img{width:100%;border-radius:20px;box-shadow:0 18px 40px rgba(15,23,42,.12);aspect-ratio:4/3;object-fit:cover;}
+.stack-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.sp{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;font-size:12px;padding:5px 10px;border-radius:8px;}
+.btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-p{background:var(--acc);color:#fff;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:700;}
+.btn-s{background:#fff;color:var(--ink);border:1px solid var(--bdr);padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:600;}
+.sec{max-width:1080px;margin:48px auto;padding:0 20px;}
+.sec h2{font-size:26px;margin-bottom:18px;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.tier{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;}
+.t-name{font-weight:700;font-size:17px;}
+.t-price{font-size:28px;font-weight:800;color:var(--acc);}
+.tier p{color:var(--mut);font-size:14px;flex:1;}
+.t-cta{display:inline-block;text-align:center;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;}
+.cta-box{background:linear-gradient(135deg,#0F172A,#312E81);color:#fff;border-radius:20px;padding:34px;text-align:center;margin:48px auto;max-width:1080px;}
+.cta-box p{color:#C7D2FE;max-width:650px;margin:10px auto 22px;}
+.cta-box a{display:inline-block;background:var(--acc2);color:#fff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:700;}
+footer{text-align:center;padding:28px;color:var(--mut);font-size:13px;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span>Vista previa de producto · App IA #26 · Costo de arranque: Q0.00</span>
+  <a href="../index.html#ficha-26">← Comprar blueprint exclusivo (Q250)</a>
+</div>
+<section class="hero">
+  <div>
+    <span class="badge">Vida Cotidiana y Finanzas · Costo Q0.00</span>
+    <h1>MenúRefri IA</h1>
+    <p class="lead">Planificador semanal de comidas y lista de súper con lo que ya tienes en casa. Indicar ingredientes disponibles en la refrigeradora, presupuesto semanal y número de personas; la app arma un menú de 5 días con recetas rápidas de 20 min y lista exacta de compras.</p>
+    <div class="stack-wrap"><span class="sp"><strong>Hosting:</strong> Vercel Hobby (gratis)</span><span class="sp"><strong>IA:</strong> OpenRouter :free / Gemini free tier</span><span class="sp"><strong>Lista Súper:</strong> Checklist interactivo con localStorage (Q0)</span><span class="sp"><strong>Compartir:</strong> Botón enviar lista por WhatsApp (Q0)</span></div>
+    <div class="btns">
+      <a class="btn-p" href="#planes">Ver modelo de monetización</a>
+      <a class="btn-s" href="../index.html#ficha-26">Adquirir blueprint completo (Q250)</a>
+    </div>
+  </div>
+  <img src="../assets/img/26.jpg" alt="MenúRefri IA">
+</section>
+<section class="sec" id="planes">
+  <h2>Planes sugeridos para monetizar MenúRefri IA</h2>
+  <div class="grid3"><div class="tier">
+          <div class="t-name">Hogar Gratis</div>
+          <div class="t-price">Q0</div>
+          <p>1 menú semanal + lista de compras</p>
+          <a class="t-cta" href="../index.html#ficha-26">Construir esta app desde Q0</a>
+        </div>
+<div class="tier">
+          <div class="t-name">Familia Pro</div>
+          <div class="t-price">Q35/mes</div>
+          <p>Menús por presupuesto, calorías y loncheras</p>
+          <a class="t-cta" href="../index.html#ficha-26">Construir esta app desde Q0</a>
+        </div>
+<div class="tier">
+          <div class="t-name">Anual</div>
+          <div class="t-price">Q280/año</div>
+          <p>Recetario personalizado todo el año</p>
+          <a class="t-cta" href="../index.html#ficha-26">Construir esta app desde Q0</a>
+        </div></div>
+</section>
+<div class="sec">
+  <div class="cta-box">
+    <h2>Construye y lanza MenúRefri IA sin gastar un solo centavo</h2>
+    <p>El blueprint exclusivo 1 de 1 incluye arquitectura completa en capas gratuitas, prompt maestro listo para generar la app, modelo de ingresos y plan de lanzamiento de 7 días.</p>
+    <a href="../index.html#ficha-26">Comprar blueprint exclusivo (1 de 1) · Q250 →</a>
+  </div>
+</div>
+<footer>MenúRefri IA · Prototipo comercial de Aplicaciones Web de IA Sin Gastar un Solo Centavo</footer>
+</body>
+</html>
